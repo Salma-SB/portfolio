@@ -1,0 +1,281 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Palette: deep black + neon. Change these to re-theme the whole site. */
+  --color-night: #070707;
+  --color-night-2: #0A0D14;
+  --color-plum: #070A12;
+  --color-accent: #00C8F0;
+  --color-accent-soft: #2DE2FF;
+
+  /* Neon scale (main accent) */
+  --color-accent-50: #ECFEFF;
+  --color-accent-100: #CFFAFE;
+  --color-accent-200: #A5F3FC;
+  --color-accent-300: #67E8F9;
+  --color-accent-400: #2DE2FF;
+  --color-accent-500: #00C8F0;
+  --color-accent-600: #0099CC;
+  --color-accent-700: #0077A8;
+  --color-accent-800: #075985;
+  --color-accent-900: #0C4A6E;
+  --color-accent-950: #082F49;
+
+  /* Warm orange scale (secondary, for gradients) */
+  --color-ember-200: #FFB3C1;
+  --color-ember-300: #FF7A93;
+  --color-ember-400: #FF4D6D;
+  --color-ember-500: #FF2D55;
+  --color-ember-600: #E0103F;
+  --color-ember-700: #B80D35;
+  --color-ember-800: #8A0A28;
+
+  --animate-halo-1: halo-1 26s ease-in-out infinite alternate;
+  --animate-halo-2: halo-2 32s ease-in-out infinite alternate;
+  --animate-halo-3: halo-3 38s ease-in-out infinite alternate;
+  --animate-gradient-x: gradient-x 8s ease-in-out infinite alternate;
+  --animate-spin-slow: spin 40s linear infinite;
+  --animate-spin-border: spin 6s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 3.2s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
+  --animate-halo-pulse: halo-pulse 2.6s ease-out infinite;
+  --animate-plane: plane 7s ease-in-out infinite;
+  --animate-scroll-dot: scroll-dot 1.8s ease-in-out infinite;
+  --animate-caret: caret 1s steps(1) infinite;
+  --animate-wave: wave-drift 22s ease-in-out infinite alternate;
+
+  @keyframes halo-1 {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(12vw, 8vh, 0) scale(1.15); }
+  }
+  @keyframes halo-2 {
+    0% { transform: translate3d(0, 0, 0) scale(1.1); }
+    100% { transform: translate3d(-10vw, 12vh, 0) scale(0.95); }
+  }
+  @keyframes halo-3 {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(8vw, -10vh, 0) scale(1.2); }
+  }
+  @keyframes gradient-x {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes shimmer {
+    0%, 60% { transform: translateX(-120%) skewX(-20deg); }
+    100% { transform: translateX(220%) skewX(-20deg); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.7; }
+    100% { transform: scale(2.6); opacity: 0; }
+  }
+  @keyframes halo-pulse {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.35, 1.6); opacity: 0; }
+  }
+  @keyframes plane {
+    0% { transform: translate(-6px, 10px) rotate(4deg); }
+    25% { transform: translate(6px, -6px) rotate(-8deg); }
+    50% { transform: translate(14px, -14px) rotate(-14deg); opacity: 1; }
+    62% { transform: translate(40px, -36px) rotate(-22deg) scale(0.7); opacity: 0; }
+    63% { transform: translate(-30px, 24px) rotate(10deg) scale(0.7); opacity: 0; }
+    80% { transform: translate(-10px, 14px) rotate(6deg) scale(1); opacity: 1; }
+    100% { transform: translate(-6px, 10px) rotate(4deg); }
+  }
+  @keyframes scroll-dot {
+    0% { transform: translateY(0); opacity: 1; }
+    70% { transform: translateY(12px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 0; }
+  }
+  @keyframes wave-drift {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-6%, 12px, 0); }
+  }
+  @keyframes caret {
+    0%, 50% { opacity: 1; }
+    50.01%, 100% { opacity: 0; }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 72px;
+  }
+  html,
+  body {
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-night font-sans text-zinc-200 antialiased;
+    background-image: linear-gradient(160deg, #070707 0%, #05070B 45%, #070A12 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  ::selection {
+    background: rgb(0 200 240 / 0.45);
+    color: white;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent-soft);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  section[tabindex='-1']:focus {
+    outline: none;
+  }
+  /* Lenis recommended styles */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  /* Hide native cursor only when the custom cursor is active */
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-accent-500/20 bg-white/[0.04] backdrop-blur-md;
+    box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.04);
+  }
+  .glass-hover {
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .glass-hover:hover {
+    border-color: rgb(0 200 240 / 0.35);
+    box-shadow: 0 0 0 1px rgb(0 200 240 / 0.15), 0 18px 50px -12px rgb(0 200 240 / 0.35);
+  }
+  /* Cyan neon gradient (first name, highlights) */
+  .text-gradient {
+    background-image: linear-gradient(90deg, #67E8F9 0%, #00C8F0 25%, #A5F3FC 50%, #0099CC 75%, #67E8F9 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Red neon gradient (last name) */
+  .text-gradient-red {
+    background-image: linear-gradient(90deg, #FF4D6D 0%, #FF2D55 25%, #FF8FA3 50%, #E0103F 75%, #FF4D6D 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /*
+   * Neon gradient edge: a 1px multicolor border drawn with a masked ::before.
+   * Colors via --edge-a / --edge-b (defaults cyan → red). Use with .glass.
+   */
+  .neon-edge {
+    position: relative;
+    --edge-a: #00C8F0;
+    --edge-b: #FF2D55;
+  }
+  .neon-edge::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--edge-a), transparent 45%, transparent 55%, var(--edge-b));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.95;
+    transition: opacity 0.3s;
+  }
+  /* soft outer glow in the edge colors */
+  .neon-edge::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -1;
+    box-shadow:
+      -10px -10px 30px -18px var(--edge-a),
+      10px 10px 30px -18px var(--edge-b);
+    opacity: 0.8;
+  }
+  .neon-edge:hover::before {
+    opacity: 1;
+  }
+  .edge-cyan { --edge-a: #00C8F0; --edge-b: #2DE2FF; }
+  .edge-red { --edge-a: #FF2D55; --edge-b: #00C8F0; }
+  .edge-green { --edge-a: #39FF88; --edge-b: #00C8F0; }
+  .edge-blue { --edge-a: #3B82F6; --edge-b: #00C8F0; }
+  .edge-purple { --edge-a: #C026D3; --edge-b: #FF2D55; }
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-sm font-semibold text-[#04121A];
+    /* dark text on neon keeps contrast > 7:1 */
+    background-image: linear-gradient(135deg, #67E8F9, #00C8F0 55%, #2563EB);
+    box-shadow: 0 10px 30px -10px rgb(0 200 240 / 0.7);
+    transition: box-shadow 0.3s;
+  }
+  .btn-primary:hover {
+    box-shadow: 0 14px 40px -8px rgb(0 200 240 / 0.9);
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-accent-300/40 px-6 py-3 text-sm font-semibold text-white transition-colors;
+  }
+  .btn-outline:hover {
+    @apply border-accent-300/80 bg-accent-500/10;
+  }
+  .tag {
+    @apply inline-flex items-center rounded-full border border-accent-400/25 bg-accent-500/10 px-3 py-1 text-xs font-medium text-accent-100;
+  }
+  /* Shine sweep — the child is moved with transform only */
+  .shine {
+    @apply pointer-events-none absolute inset-y-0 left-0 w-1/2;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  .group:hover .shine,
+  .group:focus-visible .shine {
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateX(260%) skewX(-20deg);
+  }
+  /* Underline that draws on hover (scaleX) */
+  .link-underline {
+    @apply relative;
+  }
+  .link-underline::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 h-0.5 w-full rounded-full bg-accent-400;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
