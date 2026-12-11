@@ -173,24 +173,24 @@ export const projects: Project[] = [
 
 export const inProgressProject = {
   badge: 'In progress',
-  title: 'Job Application Agent',
+  title: 'JobMate',
   description:
-    'An AI agent that matches job offers to my CV and drafts verified cover letters with human approval (LangGraph, FastAPI, pgvector, MCP).',
+    'An AI agent that matches job offers to my CV, builds a match report backed by real CV quotes and drafts a tailored cover letter, with human approval (LangGraph, FastAPI, pgvector).',
   ctaLabel: 'Learn more',
-  stack: ['LangGraph', 'FastAPI', 'pgvector', 'MCP'],
+  stack: ['LangGraph', 'FastAPI', 'PostgreSQL + pgvector', 'Docker', 'GitHub Actions', 'MCP'],
   privateNote: 'The repository is private while the project is under active development.',
   // Progress bar = number of `done` steps / total steps
   roadmap: [
-    { label: 'Architecture & data model (LangGraph state, pgvector schema)', done: true },
-    { label: 'CV parsing and embedding into pgvector', done: false },
-    { label: 'Job offer ingestion & normalization', done: false },
-    { label: 'Semantic matching between offers and CV', done: false },
-    { label: 'Skill-gap analysis per offer', done: false },
-    { label: 'Cover letter drafting with the LLM', done: false },
-    { label: 'Fact verification against the CV (no hallucinated claims)', done: false },
-    { label: 'Human-in-the-loop approval step', done: false },
-    { label: 'MCP tools integration', done: false },
-    { label: 'FastAPI endpoints, tests & deployment', done: false },
+    { label: 'Conception: requirements, agent workflow, architecture, data model', done: true },
+    { label: 'Setup: FastAPI, PostgreSQL + pgvector, JWT auth, Docker Compose, CI', done: true },
+    { label: 'CV pipeline: PDF parsing, chunking, multilingual embeddings, semantic search', done: true },
+    { label: 'Agent v1 (LangGraph): requirements, CV evidence, match report, cover letter', done: true },
+    { label: 'Letter verification and human review loop', done: false },
+    { label: 'Tools and security: offer fetching, company research, prompt-injection defenses', done: false },
+    { label: 'Application tracker and live streaming', done: false },
+    { label: 'Frontend (React, TypeScript, Tailwind)', done: false },
+    { label: 'MCP server', done: false },
+    { label: 'Evaluation report and live demo', done: false },
   ] satisfies RoadmapStep[],
 }
 

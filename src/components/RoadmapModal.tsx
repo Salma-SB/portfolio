@@ -10,7 +10,7 @@ interface Props {
   onClose: () => void
 }
 
-/** "Learn more" modal with the Job Application Agent roadmap. */
+/** "Learn more" modal with the JobMate roadmap. */
 export function RoadmapModal({ open, onClose }: Props) {
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
